@@ -77,7 +77,7 @@ export function SignalList({ onSelectSignal, selectedSignalId }: SignalListProps
             onClick={() => onSelectSignal(signal)}
           >
             <div style={styles.itemHeader}>
-              <span style={styles.itemType}>{getTypeLabel(signal.type)}</span>
+              <span style={styles.itemType}>{getTypeLabel(signal.signal_type)}</span>
               <span style={styles.itemId}>#{signal.id}</span>
             </div>
             <div style={styles.itemDetails}>

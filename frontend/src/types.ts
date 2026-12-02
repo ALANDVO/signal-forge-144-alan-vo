@@ -1,25 +1,23 @@
 export interface SignalCreate {
-  type: 'sine' | 'square' | 'sawtooth' | 'chirp' | 'noise' | 'custom';
+  signal_type: 'sine' | 'square' | 'sawtooth' | 'chirp' | 'noise' | 'custom';
   duration: number;
   sample_rate: number;
   frequency?: number;
   amplitude?: number;
   phase?: number;
-  noise_type?: 'white' | 'pink' | 'brown';
-  custom_samples?: number[];
+  data?: number[];
   metadata?: Record<string, unknown>;
 }
 
 export interface SignalResponse {
   id: number;
-  type: string;
+  signal_type: string;
   duration: number;
   sample_rate: number;
   frequency?: number;
   amplitude?: number;
   phase?: number;
-  noise_type?: string;
-  samples: number[];
+  data: number[];
   metadata?: Record<string, unknown>;
   created_at: string;
 }

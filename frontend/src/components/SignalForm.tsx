@@ -7,7 +7,7 @@ interface SignalFormProps {
 }
 
 export function SignalForm({ onSignalCreated }: SignalFormProps) {
-  const [signalType, setSignalType] = useState<SignalCreate['type']>('sine');
+  const [signalType, setSignalType] = useState<SignalCreate['signal_type']>('sine');
   const [duration, setDuration] = useState(1);
   const [sampleRate, setSampleRate] = useState(44100);
   const [frequency, setFrequency] = useState(440);
@@ -25,10 +25,10 @@ export function SignalForm({ onSignalCreated }: SignalFormProps) {
 
     try {
       const signal: SignalCreate = {
-        type: signalType,
+        signal_type: signalType,
         duration,
         sample_rate: sampleRate,
-      };
+      ;
 
       if (['sine', 'square', 'sawtooth', 'chirp'].includes(signalType)) {
         signal.frequency = frequency;
@@ -37,7 +37,7 @@ export function SignalForm({ onSignalCreated }: SignalFormProps) {
       }
 
       if (signalType === 'noise') {
-        signal.noise_type = noiseType;
+        signal.data = [];  // placeholder, will be filled with actual noise samples
         signal.amplitude = amplitude;
       }
 
@@ -46,7 +46,7 @@ export function SignalForm({ onSignalCreated }: SignalFormProps) {
         if (samples.length === 0) {
           throw new Error('Custom signal requires at least one sample value');
         }
-        signal.custom_samples = samples;
+        signal.data = samples;
         signal.duration = samples.length / sampleRate;
       }
 
@@ -71,7 +71,7 @@ export function SignalForm({ onSignalCreated }: SignalFormProps) {
         <label style={styles.label}>Signal Type</label>
         <select
           value={signalType}
-          onChange={(e: ChangeEvent<HTMLSelectElement>) => setSignalType(e.target.value as SignalCreate['type'])}
+          onChange={(e: ChangeEvent<HTMLSelectElement>) => setSignalType(e.target.value as SignalCreate['signal_type'])}
           style={styles.select}
         >
           <option value="sine">Sine Wave</option>

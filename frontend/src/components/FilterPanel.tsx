@@ -59,7 +59,7 @@ export function FilterPanel({ signal, onSignalUpdated }: FilterPanelProps) {
       {signal && (
         <div style={styles.info}>
           <span>ID: {signal.id}</span>
-          <span>{signal.type}</span>
+          <span>{signal.signal_type}</span>
           <span>{signal.duration.toFixed(3)}s</span>
           <span>{signal.sample_rate}Hz</span>
         </div>
