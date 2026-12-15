@@ -281,7 +281,7 @@ class SignalService:
             raise ValueError("Kernel signal not found")
 
         if signal.sample_rate != kernel.sample_rate:
-            raise ValueError("Signals must have the same sample rate for convolution")
+            raise ValueError("Sample rates must match")
 
         data = np.array(signal.data, dtype=np.float64)
         kernel_data = np.array(kernel.data, dtype=np.float64)
