@@ -231,7 +231,7 @@ class SignalService:
 
         filtered_signal = Signal(
             name=f"{signal.name} ({filter_type})",
-            signal_type=f"filtered_{filter_type}",
+            signal_type="filtered",
             sample_rate=signal.sample_rate,
             duration=signal.duration,
             frequency=signal.frequency,
