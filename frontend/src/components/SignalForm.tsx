@@ -28,7 +28,7 @@ export function SignalForm({ onSignalCreated }: SignalFormProps) {
         signal_type: signalType,
         duration,
         sample_rate: sampleRate,
-      ;
+}
 
       if (['sine', 'square', 'sawtooth', 'chirp'].includes(signalType)) {
         signal.frequency = frequency;
